@@ -30,7 +30,7 @@ public class CongressService: CongressServiceProtocol {
     // MARK: - Public Methods
     
     public func fetchRecentBills(limit: Int = 20) async throws -> [Bill] {
-        let url = "\(baseURL)/bill?limit=\(limit)&sort=-updateDate&api_key=DEMO_KEY"
+        let url = "\(baseURL)/bill?limit=\(limit)&sort=-updateDate&api_key=hZgOeK9roCq6b1Py7CdImpCdXlLvkIG0Ub0H5dF4"
         do {
             return try await fetchBills(from: url)
         } catch {
@@ -41,7 +41,7 @@ public class CongressService: CongressServiceProtocol {
     
     public func fetchBillsByStatus(status: BillStatus, limit: Int = 20) async throws -> [Bill] {
         let statusParam = status.rawValue.lowercased()
-        let url = "\(baseURL)/bill?limit=\(limit)&billStatus=\(statusParam)&api_key=DEMO_KEY"
+        let url = "\(baseURL)/bill?limit=\(limit)&billStatus=\(statusParam)&api_key=hZgOeK9roCq6b1Py7CdImpCdXlLvkIG0Ub0H5dF4"
         do {
             return try await fetchBills(from: url)
         } catch {
@@ -62,7 +62,7 @@ public class CongressService: CongressServiceProtocol {
     
     public func searchBills(query: String, limit: Int = 20) async throws -> [Bill] {
         let encoded = query.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? ""
-        let url = "\(baseURL)/bill?limit=\(limit)&search=\(encoded)&api_key=DEMO_KEY"
+        let url = "\(baseURL)/bill?limit=\(limit)&search=\(encoded)&api_key=hZgOeK9roCq6b1Py7CdImpCdXlLvkIG0Ub0H5dF4"
         do {
             return try await fetchBills(from: url)
         } catch {
@@ -134,13 +134,15 @@ public class CongressService: CongressServiceProtocol {
             
             print("🔄 [CongressService] Attempting to decode JSON...")
             let apiResponse = try decoder.decode(CongressAPIResponse<Bill>.self, from: data)
-            print("✅ [CongressService] Successfully decoded \(apiResponse.results?.count ?? 0) bills")
-            return apiResponse.results ?? []
+            let bills = apiResponse.items
+            print("✅ [CongressService] Successfully decoded \(bills.count) bills")
+            return bills
         } catch let error as CongressServiceError {
             print("⚠️ [CongressService] Congress service error: \(error.errorDescription ?? "Unknown")")
             throw error
         } catch {
             print("⚠️ [CongressService] Decoding error: \(error)")
+            print("⚠️ [CongressService] Error details: \(error)")
             throw CongressServiceError.decodingError
         }
     }
