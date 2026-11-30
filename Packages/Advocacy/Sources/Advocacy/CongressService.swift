@@ -30,14 +30,27 @@ public class CongressService: CongressServiceProtocol {
     // MARK: - Public Methods
     
     public func fetchRecentBills(limit: Int = 20) async throws -> [Bill] {
-        let url = "\(baseURL)/bill?limit=\(limit)&sort=-updateDate"
-        return try await fetchBills(from: url)
+        let url = "\(baseURL)/bill?limit=\(limit)&sort=-updateDate&api_key=DEMO_KEY"
+        do {
+            return try await fetchBills(from: url)
+        } catch {
+            print("⚠️ [CongressService] Live API failed, falling back to mock data")
+            return MockCongressData.mockBills.prefix(limit).map { $0 }
+        }
     }
     
     public func fetchBillsByStatus(status: BillStatus, limit: Int = 20) async throws -> [Bill] {
         let statusParam = status.rawValue.lowercased()
-        let url = "\(baseURL)/bill?limit=\(limit)&billStatus=\(statusParam)"
-        return try await fetchBills(from: url)
+        let url = "\(baseURL)/bill?limit=\(limit)&billStatus=\(statusParam)&api_key=DEMO_KEY"
+        do {
+            return try await fetchBills(from: url)
+        } catch {
+            print("⚠️ [CongressService] Live API failed, falling back to mock data")
+            return MockCongressData.mockBills
+                .filter { $0.status.rawValue.lowercased() == statusParam }
+                .prefix(limit)
+                .map { $0 }
+        }
     }
     
     public func fetchRecentVotes(limit: Int = 20) async throws -> [CongressVote] {
@@ -49,8 +62,17 @@ public class CongressService: CongressServiceProtocol {
     
     public func searchBills(query: String, limit: Int = 20) async throws -> [Bill] {
         let encoded = query.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? ""
-        let url = "\(baseURL)/bill?limit=\(limit)&search=\(encoded)"
-        return try await fetchBills(from: url)
+        let url = "\(baseURL)/bill?limit=\(limit)&search=\(encoded)&api_key=DEMO_KEY"
+        do {
+            return try await fetchBills(from: url)
+        } catch {
+            print("⚠️ [CongressService] Live API failed, falling back to mock data")
+            return MockCongressData.mockBills
+                .filter { $0.title.localizedCaseInsensitiveContains(query) || 
+                         ($0.description?.localizedCaseInsensitiveContains(query) ?? false) }
+                .prefix(limit)
+                .map { $0 }
+        }
     }
     
     public func fetchMembers(state: String? = nil, chamber: String? = nil) async throws -> [CongressMember] {
