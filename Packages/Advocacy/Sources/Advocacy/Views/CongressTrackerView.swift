@@ -40,6 +40,7 @@ public struct CongressTrackerView: View {
                             Button("All Bills") {
                                 viewModel.clearFilters()
                                 Task {
+                                    print("🎯 [CongressTrackerView] 'All Bills' tapped")
                                     await viewModel.loadRecentBills()
                                 }
                             }
@@ -67,6 +68,8 @@ public struct CongressTrackerView: View {
                 }
             }
             .task {
+                print("🚀 [CongressTrackerView] View loaded, initializing Congress Tracker...")
+                print("📊 [CongressTrackerView] ViewModel state - Bills: \(viewModel.bills.count), isLoading: \(viewModel.isLoading), error: \(viewModel.errorMessage ?? "none")")
                 await viewModel.loadRecentBills()
             }
             .sheet(isPresented: $showingFilters) {

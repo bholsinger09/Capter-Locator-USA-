@@ -88,18 +88,40 @@ public class CongressService: CongressServiceProtocol {
             throw CongressServiceError.invalidURL
         }
         
-        let (data, response) = try await session.data(from: url)
+        print("🔍 [CongressService] Fetching bills from: \(urlString)")
         
-        guard let httpResponse = response as? HTTPURLResponse,
-              (200...299).contains(httpResponse.statusCode) else {
-            throw CongressServiceError.invalidResponse
+        do {
+            let (data, response) = try await session.data(from: url)
+            
+            print("📡 [CongressService] Response status: \((response as? HTTPURLResponse)?.statusCode ?? -1)")
+            print("📦 [CongressService] Data size: \(data.count) bytes")
+            
+            // Log first 500 chars of response
+            if let jsonString = String(data: data, encoding: .utf8) {
+                let preview = String(jsonString.prefix(500))
+                print("📄 [CongressService] Response preview: \(preview)")
+            }
+            
+            guard let httpResponse = response as? HTTPURLResponse,
+                  (200...299).contains(httpResponse.statusCode) else {
+                print("❌ [CongressService] Invalid HTTP response: \((response as? HTTPURLResponse)?.statusCode ?? -1)")
+                throw CongressServiceError.invalidResponse
+            }
+            
+            let decoder = JSONDecoder()
+            decoder.dateDecodingStrategy = .iso8601
+            
+            print("🔄 [CongressService] Attempting to decode JSON...")
+            let apiResponse = try decoder.decode(CongressAPIResponse<Bill>.self, from: data)
+            print("✅ [CongressService] Successfully decoded \(apiResponse.results?.count ?? 0) bills")
+            return apiResponse.results ?? []
+        } catch let error as CongressServiceError {
+            print("⚠️ [CongressService] Congress service error: \(error.errorDescription ?? "Unknown")")
+            throw error
+        } catch {
+            print("⚠️ [CongressService] Decoding error: \(error)")
+            throw CongressServiceError.decodingError
         }
-        
-        let decoder = JSONDecoder()
-        decoder.dateDecodingStrategy = .iso8601
-        
-        let apiResponse = try decoder.decode(CongressAPIResponse<Bill>.self, from: data)
-        return apiResponse.results ?? []
     }
 }
 

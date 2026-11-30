@@ -28,13 +28,19 @@ public class CongressViewModel: ObservableObject {
     /// Load recent bills from Congress
     @MainActor
     public func loadRecentBills() async {
+        print("📲 [CongressViewModel] loadRecentBills() called")
         isLoading = true
         errorMessage = nil
         
         do {
+            print("🔄 [CongressViewModel] Calling congressService.fetchRecentBills()...")
             bills = try await congressService.fetchRecentBills(limit: 20)
+            print("✅ [CongressViewModel] Successfully loaded \(bills.count) bills")
             isLoading = false
         } catch {
+            print("❌ [CongressViewModel] Error loading bills: \(error)")
+            print("   Error type: \(type(of: error))")
+            print("   Localized: \(error.localizedDescription)")
             isLoading = false
             errorMessage = error.localizedDescription
         }
@@ -43,6 +49,7 @@ public class CongressViewModel: ObservableObject {
     /// Load bills filtered by status
     @MainActor
     public func loadBillsByStatus(_ status: BillStatus) async {
+        print("📲 [CongressViewModel] loadBillsByStatus(\(status)) called")
         isLoading = true
         errorMessage = nil
         filterByStatus = status
