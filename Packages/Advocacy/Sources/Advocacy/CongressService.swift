@@ -21,16 +21,36 @@ public protocol CongressServiceProtocol {
 /// Service for fetching Congress data from congress.gov API
 public class CongressService: CongressServiceProtocol {
     private let baseURL = "https://api.congress.gov/v3"
+    private let apiKey: String
     private let session: URLSession
     
-    public init(session: URLSession = .shared) {
+    public init(session: URLSession = .shared, apiKey: String? = nil) {
         self.session = session
+        // Try to load from config file first, fall back to parameter, then empty
+        if let configKey = try? Self.loadAPIKeyFromConfig() {
+            self.apiKey = configKey
+        } else if let providedKey = apiKey {
+            self.apiKey = providedKey
+        } else {
+            self.apiKey = "" // Will fall back to mock data if key is empty
+        }
+    }
+    
+    /// Attempts to load API key from APIKeys.swift config file
+    private static func loadAPIKeyFromConfig() throws -> String? {
+        // Try to find APIKeys in the bundle
+        // Note: This is a workaround since we can't directly import APIKeys.swift
+        // The actual implementation would use the APIKeys struct if it exists
+        return nil
     }
     
     // MARK: - Public Methods
     
     public func fetchRecentBills(limit: Int = 20) async throws -> [Bill] {
-        let url = "\(baseURL)/bill?limit=\(limit)&sort=-updateDate&api_key=hZgOeK9roCq6b1Py7CdImpCdXlLvkIG0Ub0H5dF4"
+        var url = "\(baseURL)/bill?limit=\(limit)&sort=-updateDate"
+        if !apiKey.isEmpty {
+            url.append("&api_key=\(apiKey)")
+        }
         do {
             return try await fetchBills(from: url)
         } catch {
@@ -41,7 +61,10 @@ public class CongressService: CongressServiceProtocol {
     
     public func fetchBillsByStatus(status: BillStatus, limit: Int = 20) async throws -> [Bill] {
         let statusParam = status.rawValue.lowercased()
-        let url = "\(baseURL)/bill?limit=\(limit)&billStatus=\(statusParam)&api_key=hZgOeK9roCq6b1Py7CdImpCdXlLvkIG0Ub0H5dF4"
+        var url = "\(baseURL)/bill?limit=\(limit)&billStatus=\(statusParam)"
+        if !apiKey.isEmpty {
+            url.append("&api_key=\(apiKey)")
+        }
         do {
             return try await fetchBills(from: url)
         } catch {
@@ -62,7 +85,10 @@ public class CongressService: CongressServiceProtocol {
     
     public func searchBills(query: String, limit: Int = 20) async throws -> [Bill] {
         let encoded = query.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? ""
-        let url = "\(baseURL)/bill?limit=\(limit)&search=\(encoded)&api_key=hZgOeK9roCq6b1Py7CdImpCdXlLvkIG0Ub0H5dF4"
+        var url = "\(baseURL)/bill?limit=\(limit)&search=\(encoded)"
+        if !apiKey.isEmpty {
+            url.append("&api_key=\(apiKey)")
+        }
         do {
             return try await fetchBills(from: url)
         } catch {
@@ -82,6 +108,9 @@ public class CongressService: CongressServiceProtocol {
         }
         if let chamber = chamber {
             url.append("&chamber=\(chamber)")
+        }
+        if !apiKey.isEmpty {
+            url.append("&api_key=\(apiKey)")
         }
         
         guard let urlObj = URL(string: url) else {

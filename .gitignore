@@ -120,3 +120,9 @@ Temporary Items
 # Ignore inner project workspace files (only use root workspace)
 *.xcodeproj/project.xcworkspace
 .swiftpm/
+
+# API Keys and Secrets
+Packages/Advocacy/Sources/Advocacy/Config/APIKeys.swift
+Packages/Advocacy/Sources/Advocacy/Config/APIKeys.plist
+*.apikey
+.env
