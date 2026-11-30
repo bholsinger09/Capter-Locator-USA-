@@ -1,0 +1,126 @@
+import Foundation
+
+/// Protocol for Congress data fetching - enables dependency injection and testing
+protocol CongressServiceProtocol {
+    /// Fetch recent bills from Congress
+    func fetchRecentBills(limit: Int) async throws -> [Bill]
+    
+    /// Fetch bills by status
+    func fetchBillsByStatus(status: BillStatus, limit: Int) async throws -> [Bill]
+    
+    /// Fetch recent votes
+    func fetchRecentVotes(limit: Int) async throws -> [CongressVote]
+    
+    /// Search bills by keyword
+    func searchBills(query: String, limit: Int) async throws -> [Bill]
+    
+    /// Fetch member of Congress
+    func fetchMembers(state: String?, chamber: String?) async throws -> [CongressMember]
+}
+
+/// Service for fetching Congress data from congress.gov API
+class CongressService: CongressServiceProtocol {
+    private let baseURL = "https://api.congress.gov/v3"
+    private let apiKey = "CONGRESS_DOT_GOV_API_KEY" // Free key - replace with actual if needed
+    private let session: URLSession
+    
+    init(session: URLSession = .shared) {
+        self.session = session
+    }
+    
+    // MARK: - Public Methods
+    
+    func fetchRecentBills(limit: Int = 20) async throws -> [Bill] {
+        let url = "\(baseURL)/bill?limit=\(limit)&sort=-updateDate&api_key=\(apiKey)"
+        return try await fetchBills(from: url)
+    }
+    
+    func fetchBillsByStatus(status: BillStatus, limit: Int = 20) async throws -> [Bill] {
+        let statusParam = status.rawValue.lowercased()
+        let url = "\(baseURL)/bill?limit=\(limit)&billStatus=\(statusParam)&api_key=\(apiKey)"
+        return try await fetchBills(from: url)
+    }
+    
+    func fetchRecentVotes(limit: Int = 20) async throws -> [CongressVote] {
+        // Congress.gov doesn't have a direct votes endpoint
+        // We'll need to fetch from bill data and extract votes
+        // For now, return empty - will be enhanced
+        return []
+    }
+    
+    func searchBills(query: String, limit: Int = 20) async throws -> [Bill] {
+        let encoded = query.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? ""
+        let url = "\(baseURL)/bill?limit=\(limit)&search=\(encoded)&api_key=\(apiKey)"
+        return try await fetchBills(from: url)
+    }
+    
+    func fetchMembers(state: String? = nil, chamber: String? = nil) async throws -> [CongressMember] {
+        var url = "\(baseURL)/member?limit=250&api_key=\(apiKey)"
+        if let state = state {
+            url.append("&state=\(state)")
+        }
+        if let chamber = chamber {
+            url.append("&chamber=\(chamber)")
+        }
+        
+        guard let urlObj = URL(string: url) else {
+            throw CongressServiceError.invalidURL
+        }
+        
+        let (data, response) = try await session.data(from: urlObj)
+        
+        guard let httpResponse = response as? HTTPURLResponse,
+              (200...299).contains(httpResponse.statusCode) else {
+            throw CongressServiceError.invalidResponse
+        }
+        
+        let decoder = JSONDecoder()
+        decoder.dateDecodingStrategy = .iso8601
+        
+        let apiResponse = try decoder.decode(CongressAPIResponse<CongressMember>.self, from: data)
+        return apiResponse.results ?? []
+    }
+    
+    // MARK: - Private Methods
+    
+    private func fetchBills(from urlString: String) async throws -> [Bill] {
+        guard let url = URL(string: urlString) else {
+            throw CongressServiceError.invalidURL
+        }
+        
+        let (data, response) = try await session.data(from: url)
+        
+        guard let httpResponse = response as? HTTPURLResponse,
+              (200...299).contains(httpResponse.statusCode) else {
+            throw CongressServiceError.invalidResponse
+        }
+        
+        let decoder = JSONDecoder()
+        decoder.dateDecodingStrategy = .iso8601
+        
+        let apiResponse = try decoder.decode(CongressAPIResponse<Bill>.self, from: data)
+        return apiResponse.results ?? []
+    }
+}
+
+// MARK: - Errors
+
+enum CongressServiceError: LocalizedError {
+    case invalidURL
+    case invalidResponse
+    case decodingError
+    case networkError(Error)
+    
+    var errorDescription: String? {
+        switch self {
+        case .invalidURL:
+            return "The URL was invalid"
+        case .invalidResponse:
+            return "The server response was invalid"
+        case .decodingError:
+            return "Failed to decode the response"
+        case .networkError(let error):
+            return "Network error: \(error.localizedDescription)"
+        }
+    }
+}

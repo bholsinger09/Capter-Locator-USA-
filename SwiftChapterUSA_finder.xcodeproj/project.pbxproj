@@ -139,16 +139,16 @@
 			);
 			mainGroup = 3A8B1BED29E8A45700D2F1A2;
 			packageReferences = (
-				3A8B1C4529E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "Common" */,
-				3A8B1C4629E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "App" */,
-				3A8B1C4729E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "AppUI" */,
-				3A8B1C4829E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "Authentication" */,
-				3A8B1C4929E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "Chapters" */,
-				3A8B1C4A29E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "Events" */,
-				3A8B1C4B29E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "Geospatial" */,
-				3A8B1C4C29E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "Advocacy" */,
-				3A8B1C4D29E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "Resources" */,
-				3A8B1C4E29E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "Notifications" */,
+				3A8B1C4529E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "Packages/Common" */,
+				3A8B1C4629E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "Packages/App" */,
+				3A8B1C4729E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "Packages/AppUI" */,
+				3A8B1C4829E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "Packages/Authentication" */,
+				3A8B1C4929E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "Packages/Chapters" */,
+				3A8B1C4A29E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "Packages/Events" */,
+				3A8B1C4B29E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "Packages/Geospatial" */,
+				3A8B1C4C29E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "Packages/Advocacy" */,
+				3A8B1C4D29E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "Packages/Resources" */,
+				3A8B1C4E29E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "Packages/Notifications" */,
 			);
 			preferredProjectObjectVersion = 77;
 			projectDirPath = "";
@@ -388,137 +388,97 @@
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
-		3A8B1C4529E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "Common" */ = {
+		3A8B1C4529E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "Packages/Common" */ = {
 			isa = XCLocalSwiftPackageReference;
-			relativePath = "Packages/Common";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 1.0.0;
-			};
+			relativePath = Packages/Common;
 		};
-		3A8B1C4629E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "App" */ = {
+		3A8B1C4629E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "Packages/App" */ = {
 			isa = XCLocalSwiftPackageReference;
-			relativePath = "Packages/App";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 1.0.0;
-			};
+			relativePath = Packages/App;
 		};
-		3A8B1C4729E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "AppUI" */ = {
+		3A8B1C4729E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "Packages/AppUI" */ = {
 			isa = XCLocalSwiftPackageReference;
-			relativePath = "Packages/AppUI";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 1.0.0;
-			};
+			relativePath = Packages/AppUI;
 		};
-		3A8B1C4829E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "Authentication" */ = {
+		3A8B1C4829E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "Packages/Authentication" */ = {
 			isa = XCLocalSwiftPackageReference;
-			relativePath = "Packages/Authentication";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 1.0.0;
-			};
+			relativePath = Packages/Authentication;
 		};
-		3A8B1C4929E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "Chapters" */ = {
+		3A8B1C4929E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "Packages/Chapters" */ = {
 			isa = XCLocalSwiftPackageReference;
-			relativePath = "Packages/Chapters";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 1.0.0;
-			};
+			relativePath = Packages/Chapters;
 		};
-		3A8B1C4A29E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "Events" */ = {
+		3A8B1C4A29E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "Packages/Events" */ = {
 			isa = XCLocalSwiftPackageReference;
-			relativePath = "Packages/Events";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 1.0.0;
-			};
+			relativePath = Packages/Events;
 		};
-		3A8B1C4B29E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "Geospatial" */ = {
+		3A8B1C4B29E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "Packages/Geospatial" */ = {
 			isa = XCLocalSwiftPackageReference;
-			relativePath = "Packages/Geospatial";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 1.0.0;
-			};
+			relativePath = Packages/Geospatial;
 		};
-		3A8B1C4C29E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "Advocacy" */ = {
+		3A8B1C4C29E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "Packages/Advocacy" */ = {
 			isa = XCLocalSwiftPackageReference;
-			relativePath = "Packages/Advocacy";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 1.0.0;
-			};
+			relativePath = Packages/Advocacy;
 		};
-		3A8B1C4D29E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "Resources" */ = {
+		3A8B1C4D29E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "Packages/Resources" */ = {
 			isa = XCLocalSwiftPackageReference;
-			relativePath = "Packages/Resources";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 1.0.0;
-			};
+			relativePath = Packages/Resources;
 		};
-		3A8B1C4E29E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "Notifications" */ = {
+		3A8B1C4E29E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "Packages/Notifications" */ = {
 			isa = XCLocalSwiftPackageReference;
-			relativePath = "Packages/Notifications";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 1.0.0;
-			};
+			relativePath = Packages/Notifications;
 		};
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
 		3A8B1C3129E8A4F000D2F1A2 /* Common */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3A8B1C4529E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "Common" */;
+			package = 3A8B1C4529E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "Packages/Common" */;
 			productName = Common;
 		};
 		3A8B1C3329E8A4F000D2F1A2 /* App */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3A8B1C4629E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "App" */;
+			package = 3A8B1C4629E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "Packages/App" */;
 			productName = App;
 		};
 		3A8B1C3529E8A4F000D2F1A2 /* AppUI */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3A8B1C4729E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "AppUI" */;
+			package = 3A8B1C4729E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "Packages/AppUI" */;
 			productName = AppUI;
 		};
 		3A8B1C3729E8A4F000D2F1A2 /* Authentication */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3A8B1C4829E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "Authentication" */;
+			package = 3A8B1C4829E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "Packages/Authentication" */;
 			productName = Authentication;
 		};
 		3A8B1C3929E8A4F000D2F1A2 /* Chapters */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3A8B1C4929E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "Chapters" */;
+			package = 3A8B1C4929E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "Packages/Chapters" */;
 			productName = Chapters;
 		};
 		3A8B1C3B29E8A4F000D2F1A2 /* Events */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3A8B1C4A29E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "Events" */;
+			package = 3A8B1C4A29E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "Packages/Events" */;
 			productName = Events;
 		};
 		3A8B1C3D29E8A4F000D2F1A2 /* Geospatial */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3A8B1C4B29E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "Geospatial" */;
+			package = 3A8B1C4B29E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "Packages/Geospatial" */;
 			productName = Geospatial;
 		};
 		3A8B1C3F29E8A4F000D2F1A2 /* Advocacy */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3A8B1C4C29E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "Advocacy" */;
+			package = 3A8B1C4C29E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "Packages/Advocacy" */;
 			productName = Advocacy;
 		};
 		3A8B1C4129E8A4F000D2F1A2 /* Resources */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3A8B1C4D29E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "Resources" */;
+			package = 3A8B1C4D29E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "Packages/Resources" */;
 			productName = Resources;
 		};
 		3A8B1C4329E8A4F000D2F1A2 /* Notifications */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3A8B1C4E29E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "Notifications" */;
+			package = 3A8B1C4E29E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "Packages/Notifications" */;
 			productName = Notifications;
 		};
 /* End XCSwiftPackageProductDependency section */
