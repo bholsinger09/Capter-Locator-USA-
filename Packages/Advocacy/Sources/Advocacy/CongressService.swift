@@ -21,7 +21,6 @@ public protocol CongressServiceProtocol {
 /// Service for fetching Congress data from congress.gov API
 public class CongressService: CongressServiceProtocol {
     private let baseURL = "https://api.congress.gov/v3"
-    private let apiKey = "CONGRESS_DOT_GOV_API_KEY" // Free key - replace with actual if needed
     private let session: URLSession
     
     public init(session: URLSession = .shared) {
@@ -31,13 +30,13 @@ public class CongressService: CongressServiceProtocol {
     // MARK: - Public Methods
     
     public func fetchRecentBills(limit: Int = 20) async throws -> [Bill] {
-        let url = "\(baseURL)/bill?limit=\(limit)&sort=-updateDate&api_key=\(apiKey)"
+        let url = "\(baseURL)/bill?limit=\(limit)&sort=-updateDate"
         return try await fetchBills(from: url)
     }
     
     public func fetchBillsByStatus(status: BillStatus, limit: Int = 20) async throws -> [Bill] {
         let statusParam = status.rawValue.lowercased()
-        let url = "\(baseURL)/bill?limit=\(limit)&billStatus=\(statusParam)&api_key=\(apiKey)"
+        let url = "\(baseURL)/bill?limit=\(limit)&billStatus=\(statusParam)"
         return try await fetchBills(from: url)
     }
     
@@ -50,12 +49,12 @@ public class CongressService: CongressServiceProtocol {
     
     public func searchBills(query: String, limit: Int = 20) async throws -> [Bill] {
         let encoded = query.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? ""
-        let url = "\(baseURL)/bill?limit=\(limit)&search=\(encoded)&api_key=\(apiKey)"
+        let url = "\(baseURL)/bill?limit=\(limit)&search=\(encoded)"
         return try await fetchBills(from: url)
     }
     
     public func fetchMembers(state: String? = nil, chamber: String? = nil) async throws -> [CongressMember] {
-        var url = "\(baseURL)/member?limit=250&api_key=\(apiKey)"
+        var url = "\(baseURL)/member?limit=250"
         if let state = state {
             url.append("&state=\(state)")
         }
