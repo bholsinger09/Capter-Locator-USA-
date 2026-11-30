@@ -139,16 +139,16 @@
 			);
 			mainGroup = 3A8B1BED29E8A45700D2F1A2;
 			packageReferences = (
-				3A8B1C4529E8A4F000D2F1A2 /* XCRemoteSwiftPackageReference "Common" */,
-				3A8B1C4629E8A4F000D2F1A2 /* XCRemoteSwiftPackageReference "App" */,
-				3A8B1C4729E8A4F000D2F1A2 /* XCRemoteSwiftPackageReference "AppUI" */,
-				3A8B1C4829E8A4F000D2F1A2 /* XCRemoteSwiftPackageReference "Authentication" */,
-				3A8B1C4929E8A4F000D2F1A2 /* XCRemoteSwiftPackageReference "Chapters" */,
-				3A8B1C4A29E8A4F000D2F1A2 /* XCRemoteSwiftPackageReference "Events" */,
-				3A8B1C4B29E8A4F000D2F1A2 /* XCRemoteSwiftPackageReference "Geospatial" */,
-				3A8B1C4C29E8A4F000D2F1A2 /* XCRemoteSwiftPackageReference "Advocacy" */,
-				3A8B1C4D29E8A4F000D2F1A2 /* XCRemoteSwiftPackageReference "Resources" */,
-				3A8B1C4E29E8A4F000D2F1A2 /* XCRemoteSwiftPackageReference "Notifications" */,
+				3A8B1C4529E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "Common" */,
+				3A8B1C4629E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "App" */,
+				3A8B1C4729E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "AppUI" */,
+				3A8B1C4829E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "Authentication" */,
+				3A8B1C4929E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "Chapters" */,
+				3A8B1C4A29E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "Events" */,
+				3A8B1C4B29E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "Geospatial" */,
+				3A8B1C4C29E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "Advocacy" */,
+				3A8B1C4D29E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "Resources" */,
+				3A8B1C4E29E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "Notifications" */,
 			);
 			preferredProjectObjectVersion = 77;
 			projectDirPath = "";
@@ -387,138 +387,138 @@
 		};
 /* End XCConfigurationList section */
 
-/* Begin XCRemoteSwiftPackageReference section */
-		3A8B1C4529E8A4F000D2F1A2 /* XCRemoteSwiftPackageReference "Common" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = ../../Packages/Common;
+/* Begin XCLocalSwiftPackageReference section */
+		3A8B1C4529E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "Common" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = "Packages/Common";
 			requirement = {
 				kind = upToNextMajorVersion;
 				minimumVersion = 1.0.0;
 			};
 		};
-		3A8B1C4629E8A4F000D2F1A2 /* XCRemoteSwiftPackageReference "App" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = ../../Packages/App;
+		3A8B1C4629E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "App" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = "Packages/App";
 			requirement = {
 				kind = upToNextMajorVersion;
 				minimumVersion = 1.0.0;
 			};
 		};
-		3A8B1C4729E8A4F000D2F1A2 /* XCRemoteSwiftPackageReference "AppUI" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = ../../Packages/AppUI;
+		3A8B1C4729E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "AppUI" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = "Packages/AppUI";
 			requirement = {
 				kind = upToNextMajorVersion;
 				minimumVersion = 1.0.0;
 			};
 		};
-		3A8B1C4829E8A4F000D2F1A2 /* XCRemoteSwiftPackageReference "Authentication" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = ../../Packages/Authentication;
+		3A8B1C4829E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "Authentication" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = "Packages/Authentication";
 			requirement = {
 				kind = upToNextMajorVersion;
 				minimumVersion = 1.0.0;
 			};
 		};
-		3A8B1C4929E8A4F000D2F1A2 /* XCRemoteSwiftPackageReference "Chapters" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = ../../Packages/Chapters;
+		3A8B1C4929E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "Chapters" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = "Packages/Chapters";
 			requirement = {
 				kind = upToNextMajorVersion;
 				minimumVersion = 1.0.0;
 			};
 		};
-		3A8B1C4A29E8A4F000D2F1A2 /* XCRemoteSwiftPackageReference "Events" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = ../../Packages/Events;
+		3A8B1C4A29E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "Events" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = "Packages/Events";
 			requirement = {
 				kind = upToNextMajorVersion;
 				minimumVersion = 1.0.0;
 			};
 		};
-		3A8B1C4B29E8A4F000D2F1A2 /* XCRemoteSwiftPackageReference "Geospatial" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = ../../Packages/Geospatial;
+		3A8B1C4B29E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "Geospatial" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = "Packages/Geospatial";
 			requirement = {
 				kind = upToNextMajorVersion;
 				minimumVersion = 1.0.0;
 			};
 		};
-		3A8B1C4C29E8A4F000D2F1A2 /* XCRemoteSwiftPackageReference "Advocacy" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = ../../Packages/Advocacy;
+		3A8B1C4C29E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "Advocacy" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = "Packages/Advocacy";
 			requirement = {
 				kind = upToNextMajorVersion;
 				minimumVersion = 1.0.0;
 			};
 		};
-		3A8B1C4D29E8A4F000D2F1A2 /* XCRemoteSwiftPackageReference "Resources" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = ../../Packages/Resources;
+		3A8B1C4D29E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "Resources" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = "Packages/Resources";
 			requirement = {
 				kind = upToNextMajorVersion;
 				minimumVersion = 1.0.0;
 			};
 		};
-		3A8B1C4E29E8A4F000D2F1A2 /* XCRemoteSwiftPackageReference "Notifications" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = ../../Packages/Notifications;
+		3A8B1C4E29E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "Notifications" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = "Packages/Notifications";
 			requirement = {
 				kind = upToNextMajorVersion;
 				minimumVersion = 1.0.0;
 			};
 		};
-/* End XCRemoteSwiftPackageReference section */
+/* End XCLocalSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
 		3A8B1C3129E8A4F000D2F1A2 /* Common */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3A8B1C4529E8A4F000D2F1A2 /* XCRemoteSwiftPackageReference "Common" */;
+			package = 3A8B1C4529E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "Common" */;
 			productName = Common;
 		};
 		3A8B1C3329E8A4F000D2F1A2 /* App */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3A8B1C4629E8A4F000D2F1A2 /* XCRemoteSwiftPackageReference "App" */;
+			package = 3A8B1C4629E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "App" */;
 			productName = App;
 		};
 		3A8B1C3529E8A4F000D2F1A2 /* AppUI */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3A8B1C4729E8A4F000D2F1A2 /* XCRemoteSwiftPackageReference "AppUI" */;
+			package = 3A8B1C4729E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "AppUI" */;
 			productName = AppUI;
 		};
 		3A8B1C3729E8A4F000D2F1A2 /* Authentication */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3A8B1C4829E8A4F000D2F1A2 /* XCRemoteSwiftPackageReference "Authentication" */;
+			package = 3A8B1C4829E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "Authentication" */;
 			productName = Authentication;
 		};
 		3A8B1C3929E8A4F000D2F1A2 /* Chapters */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3A8B1C4929E8A4F000D2F1A2 /* XCRemoteSwiftPackageReference "Chapters" */;
+			package = 3A8B1C4929E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "Chapters" */;
 			productName = Chapters;
 		};
 		3A8B1C3B29E8A4F000D2F1A2 /* Events */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3A8B1C4A29E8A4F000D2F1A2 /* XCRemoteSwiftPackageReference "Events" */;
+			package = 3A8B1C4A29E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "Events" */;
 			productName = Events;
 		};
 		3A8B1C3D29E8A4F000D2F1A2 /* Geospatial */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3A8B1C4B29E8A4F000D2F1A2 /* XCRemoteSwiftPackageReference "Geospatial" */;
+			package = 3A8B1C4B29E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "Geospatial" */;
 			productName = Geospatial;
 		};
 		3A8B1C3F29E8A4F000D2F1A2 /* Advocacy */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3A8B1C4C29E8A4F000D2F1A2 /* XCRemoteSwiftPackageReference "Advocacy" */;
+			package = 3A8B1C4C29E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "Advocacy" */;
 			productName = Advocacy;
 		};
 		3A8B1C4129E8A4F000D2F1A2 /* Resources */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3A8B1C4D29E8A4F000D2F1A2 /* XCRemoteSwiftPackageReference "Resources" */;
+			package = 3A8B1C4D29E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "Resources" */;
 			productName = Resources;
 		};
 		3A8B1C4329E8A4F000D2F1A2 /* Notifications */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3A8B1C4E29E8A4F000D2F1A2 /* XCRemoteSwiftPackageReference "Notifications" */;
+			package = 3A8B1C4E29E8A4F000D2F1A2 /* XCLocalSwiftPackageReference "Notifications" */;
 			productName = Notifications;
 		};
 /* End XCSwiftPackageProductDependency section */
