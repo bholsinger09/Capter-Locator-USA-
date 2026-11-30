@@ -69,13 +69,19 @@ public struct MainTabView: View {
                     Label("Nearby", systemImage: "location.fill")
                 }
             
-            // Tab 5: Advocacy
+            // Tab 6: Advocacy
             AdvocacyView()
                 .tabItem {
                     Label("Advocacy", systemImage: "hand.raised.fill")
                 }
             
-            // Tab 6: More
+            // Tab 7: Congress Tracker
+            CongressTrackerView()
+                .tabItem {
+                    Label("Congress", systemImage: "building.columns")
+                }
+            
+            // Tab 8: More
             NavigationView {
                 List {
                     NavigationLink(destination: PathSelectionView()) {

@@ -1,7 +1,7 @@
 import Foundation
 
 /// Protocol for Congress data fetching - enables dependency injection and testing
-protocol CongressServiceProtocol {
+public protocol CongressServiceProtocol {
     /// Fetch recent bills from Congress
     func fetchRecentBills(limit: Int) async throws -> [Bill]
     
@@ -19,42 +19,42 @@ protocol CongressServiceProtocol {
 }
 
 /// Service for fetching Congress data from congress.gov API
-class CongressService: CongressServiceProtocol {
+public class CongressService: CongressServiceProtocol {
     private let baseURL = "https://api.congress.gov/v3"
     private let apiKey = "CONGRESS_DOT_GOV_API_KEY" // Free key - replace with actual if needed
     private let session: URLSession
     
-    init(session: URLSession = .shared) {
+    public init(session: URLSession = .shared) {
         self.session = session
     }
     
     // MARK: - Public Methods
     
-    func fetchRecentBills(limit: Int = 20) async throws -> [Bill] {
+    public func fetchRecentBills(limit: Int = 20) async throws -> [Bill] {
         let url = "\(baseURL)/bill?limit=\(limit)&sort=-updateDate&api_key=\(apiKey)"
         return try await fetchBills(from: url)
     }
     
-    func fetchBillsByStatus(status: BillStatus, limit: Int = 20) async throws -> [Bill] {
+    public func fetchBillsByStatus(status: BillStatus, limit: Int = 20) async throws -> [Bill] {
         let statusParam = status.rawValue.lowercased()
         let url = "\(baseURL)/bill?limit=\(limit)&billStatus=\(statusParam)&api_key=\(apiKey)"
         return try await fetchBills(from: url)
     }
     
-    func fetchRecentVotes(limit: Int = 20) async throws -> [CongressVote] {
+    public func fetchRecentVotes(limit: Int = 20) async throws -> [CongressVote] {
         // Congress.gov doesn't have a direct votes endpoint
         // We'll need to fetch from bill data and extract votes
         // For now, return empty - will be enhanced
         return []
     }
     
-    func searchBills(query: String, limit: Int = 20) async throws -> [Bill] {
+    public func searchBills(query: String, limit: Int = 20) async throws -> [Bill] {
         let encoded = query.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? ""
         let url = "\(baseURL)/bill?limit=\(limit)&search=\(encoded)&api_key=\(apiKey)"
         return try await fetchBills(from: url)
     }
     
-    func fetchMembers(state: String? = nil, chamber: String? = nil) async throws -> [CongressMember] {
+    public func fetchMembers(state: String? = nil, chamber: String? = nil) async throws -> [CongressMember] {
         var url = "\(baseURL)/member?limit=250&api_key=\(apiKey)"
         if let state = state {
             url.append("&state=\(state)")
@@ -105,13 +105,13 @@ class CongressService: CongressServiceProtocol {
 
 // MARK: - Errors
 
-enum CongressServiceError: LocalizedError {
+public enum CongressServiceError: LocalizedError {
     case invalidURL
     case invalidResponse
     case decodingError
     case networkError(Error)
     
-    var errorDescription: String? {
+    public var errorDescription: String? {
         switch self {
         case .invalidURL:
             return "The URL was invalid"

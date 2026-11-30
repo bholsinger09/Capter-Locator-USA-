@@ -1,13 +1,15 @@
 import SwiftUI
 
 /// Main view for tracking Congress actions
-struct CongressTrackerView: View {
+public struct CongressTrackerView: View {
     @StateObject private var viewModel = CongressViewModel()
     @State private var showingFilters = false
     @State private var selectedBill: Bill?
     @State private var searchQuery = ""
     
-    var body: some View {
+    public init() { }
+    
+    public var body: some View {
         NavigationStack {
             VStack(spacing: 0) {
                 // Header
@@ -276,12 +278,18 @@ struct CongressTrackerView: View {
 
 // MARK: - Sub-Views
 
-struct StatCard: View {
+public struct StatCard: View {
     let title: String
     let count: Int
     let color: Color
     
-    var body: some View {
+    public init(title: String, count: Int, color: Color) {
+        self.title = title
+        self.count = count
+        self.color = color
+    }
+    
+    public var body: some View {
         VStack(spacing: 4) {
             Text(title)
                 .font(.caption)
@@ -299,10 +307,14 @@ struct StatCard: View {
     }
 }
 
-struct BillRowView: View {
+public struct BillRowView: View {
     let bill: Bill
     
-    var body: some View {
+    public init(bill: Bill) {
+        self.bill = bill
+    }
+    
+    public var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack {
                 VStack(alignment: .leading, spacing: 4) {
@@ -337,10 +349,14 @@ struct BillRowView: View {
     }
 }
 
-struct StatusBadge: View {
+public struct StatusBadge: View {
     let status: BillStatus
     
-    var body: some View {
+    public init(status: BillStatus) {
+        self.status = status
+    }
+    
+    public var body: some View {
         Text(status.displayName)
             .font(.caption)
             .fontWeight(.semibold)
@@ -366,11 +382,15 @@ struct StatusBadge: View {
 
 // MARK: - Detail View
 
-struct BillDetailView: View {
+public struct BillDetailView: View {
     let bill: Bill
     @Environment(\.dismiss) var dismiss
     
-    var body: some View {
+    public init(bill: Bill) {
+        self.bill = bill
+    }
+    
+    public var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 // Header
@@ -414,7 +434,7 @@ struct BillDetailView: View {
                 }
                 
                 // Summary
-                if let summary = bill.summary {
+                if let summary = bill.description {
                     VStack(alignment: .leading, spacing: 8) {
                         Label("Summary", systemImage: "doc.text")
                             .fontWeight(.semibold)

@@ -2,32 +2,32 @@ import Foundation
 import Combine
 
 /// ViewModel for Congress tracking functionality
-class CongressViewModel: ObservableObject {
-    @Published var bills: [Bill] = []
-    @Published var isLoading = false
-    @Published var errorMessage: String?
+public class CongressViewModel: ObservableObject {
+    @Published public var bills: [Bill] = []
+    @Published public var isLoading = false
+    @Published public var errorMessage: String?
     
     // Filtering
-    @Published var filterByStatus: BillStatus?
-    @Published var filterByChamber: String?
-    @Published var searchText: String = ""
+    @Published public var filterByStatus: BillStatus?
+    @Published public var filterByChamber: String?
+    @Published public var searchText: String = ""
     
     // Sorting
-    @Published var sortOrder: BillSortOrder = .mostRecent
+    @Published public var sortOrder: BillSortOrder = .mostRecent
     
     private let congressService: CongressServiceProtocol
     
     // MARK: - Initialization
     
-    init(congressService: CongressServiceProtocol = CongressService()) {
-        self.congressService = congressService
+    public init(congressService: CongressServiceProtocol? = nil) {
+        self.congressService = congressService ?? CongressService()
     }
     
     // MARK: - Public Methods
     
     /// Load recent bills from Congress
     @MainActor
-    func loadRecentBills() async {
+    public func loadRecentBills() async {
         isLoading = true
         errorMessage = nil
         
@@ -42,7 +42,7 @@ class CongressViewModel: ObservableObject {
     
     /// Load bills filtered by status
     @MainActor
-    func loadBillsByStatus(_ status: BillStatus) async {
+    public func loadBillsByStatus(_ status: BillStatus) async {
         isLoading = true
         errorMessage = nil
         filterByStatus = status
@@ -58,7 +58,7 @@ class CongressViewModel: ObservableObject {
     
     /// Search for bills by keyword
     @MainActor
-    func searchBills(query: String) async {
+    public func searchBills(query: String) async {
         guard !query.trimmingCharacters(in: .whitespaces).isEmpty else {
             bills = []
             return
@@ -79,7 +79,7 @@ class CongressViewModel: ObservableObject {
     
     /// Load recent votes
     @MainActor
-    func loadRecentVotes() async {
+    public func loadRecentVotes() async {
         isLoading = true
         errorMessage = nil
         
@@ -94,7 +94,7 @@ class CongressViewModel: ObservableObject {
     
     /// Clear all filters and search
     @MainActor
-    func clearFilters() {
+    public func clearFilters() {
         filterByStatus = nil
         filterByChamber = nil
         searchText = ""
@@ -104,7 +104,7 @@ class CongressViewModel: ObservableObject {
     // MARK: - Computed Properties
     
     /// Bills filtered by status and chamber
-    var filteredBills: [Bill] {
+    public var filteredBills: [Bill] {
         var result = bills
         
         if let status = filterByStatus {
@@ -119,7 +119,7 @@ class CongressViewModel: ObservableObject {
     }
     
     /// Sorted bills based on sort order
-    var sortedBills: [Bill] {
+    public var sortedBills: [Bill] {
         switch sortOrder {
         case .mostRecent:
             return filteredBills.sorted { $0.updated > $1.updated }
@@ -133,7 +133,7 @@ class CongressViewModel: ObservableObject {
     }
     
     /// Count of bills by status
-    var billsCountByStatus: [BillStatus: Int] {
+    public var billsCountByStatus: [BillStatus: Int] {
         var counts: [BillStatus: Int] = [:]
         
         for bill in bills {
@@ -144,7 +144,7 @@ class CongressViewModel: ObservableObject {
     }
     
     /// Most common subject
-    var topSubjects: [String] {
+    public var topSubjects: [String] {
         let subjects = bills
             .compactMap { $0.primarySubject }
             .reduce(into: [:]) { counts, subject in
@@ -160,7 +160,7 @@ class CongressViewModel: ObservableObject {
 
 // MARK: - Sort Order
 
-enum BillSortOrder: String, CaseIterable {
+public enum BillSortOrder: String, CaseIterable {
     case mostRecent = "Most Recent"
     case oldest = "Oldest"
     case billNumber = "Bill Number"

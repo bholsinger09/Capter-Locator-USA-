@@ -3,19 +3,18 @@ import Foundation
 // MARK: - Congress Models
 
 /// Represents a bill being tracked in Congress
-struct Bill: Identifiable, Codable, Equatable {
-    let id: String
-    let number: String
-    let title: String
-    let description: String?
-    let status: BillStatus
-    let introduced: Date?
-    let updated: Date
-    let congress: Int
-    let originChamber: String // "House" or "Senate"
-    let primarySubject: String?
-    let summary: String?
-    let url: URL?
+public struct Bill: Identifiable, Codable, Equatable {
+    public let id: String
+    public let number: String
+    public let title: String
+    public let description: String?
+    public let status: BillStatus
+    public let introduced: Date?
+    public let updated: Date
+    public let congress: Int
+    public let originChamber: String // "House" or "Senate"
+    public let primarySubject: String?
+    public let url: URL?
     
     enum CodingKeys: String, CodingKey {
         case id = "bill_id"
@@ -28,13 +27,12 @@ struct Bill: Identifiable, Codable, Equatable {
         case congress
         case originChamber = "origin_chamber"
         case primarySubject = "primary_subject"
-        case summary
         case url = "congressional_url"
     }
 }
 
 /// Status of a bill
-enum BillStatus: String, Codable {
+public enum BillStatus: String, Codable, CaseIterable {
     case introduced = "INTRODUCED"
     case referred = "REFERRED"
     case reported = "REPORTED"
@@ -69,17 +67,17 @@ enum BillStatus: String, Codable {
 }
 
 /// Represents a member of Congress
-struct CongressMember: Identifiable, Codable, Equatable {
-    let id: String
-    let name: String
-    let party: String
-    let chamber: String // "House" or "Senate"
-    let state: String
-    let district: Int?
-    let url: URL?
-    let phone: String?
-    let office: String?
-    let contactForm: URL?
+public struct CongressMember: Identifiable, Codable, Equatable {
+    public let id: String
+    public let name: String
+    public let party: String
+    public let chamber: String // "House" or "Senate"
+    public let state: String
+    public let district: Int?
+    public let url: URL?
+    public let phone: String?
+    public let office: String?
+    public let contactForm: URL?
     
     enum CodingKeys: String, CodingKey {
         case id = "id"
@@ -96,23 +94,23 @@ struct CongressMember: Identifiable, Codable, Equatable {
 }
 
 /// Represents a vote on a bill
-struct CongressVote: Identifiable, Codable, Equatable {
-    let id: String
-    let billNumber: String
-    let description: String
-    let date: Date
-    let chamber: String
-    let result: VoteResult
-    let yesCount: Int
-    let noCount: Int
-    let abstainCount: Int
+public struct CongressVote: Identifiable, Codable, Equatable {
+    public let id: String
+    public let billNumber: String
+    public let description: String
+    public let date: Date
+    public let chamber: String
+    public let result: VoteResult
+    public let yesCount: Int
+    public let noCount: Int
+    public let abstainCount: Int
     
-    enum VoteResult: String, Codable {
+    public enum VoteResult: String, Codable {
         case passed = "PASSED"
         case failed = "FAILED"
         case unknown = "UNKNOWN"
         
-        var displayName: String {
+        public var displayName: String {
             switch self {
             case .passed: return "Passed"
             case .failed: return "Failed"
@@ -146,7 +144,7 @@ struct CongressAPIResponse<T: Codable>: Codable {
 }
 
 /// Pagination information
-struct Pagination: Codable {
+public struct Pagination: Codable {
     let count: Int?
     let offset: Int?
     let limit: Int?
