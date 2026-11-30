@@ -63,10 +63,10 @@ public struct MainTabView: View {
                     Label("Blogs", systemImage: "book.fill")
                 }
             
-            // Tab 5: Nearby (Geospatial)
-            LocationAnalyticsView()
+            // Tab 5: Congress Tracker
+            CongressTrackerView()
                 .tabItem {
-                    Label("Nearby", systemImage: "location.fill")
+                    Label("Congress", systemImage: "building.columns")
                 }
             
             // Tab 6: Advocacy
@@ -75,13 +75,7 @@ public struct MainTabView: View {
                     Label("Advocacy", systemImage: "hand.raised.fill")
                 }
             
-            // Tab 7: Congress Tracker
-            CongressTrackerView()
-                .tabItem {
-                    Label("Congress", systemImage: "building.columns")
-                }
-            
-            // Tab 8: More
+            // Tab 7: More
             NavigationView {
                 List {
                     NavigationLink(destination: PathSelectionView()) {
@@ -89,6 +83,10 @@ public struct MainTabView: View {
                     }
                     
                     Divider()
+                    
+                    NavigationLink(destination: LocationAnalyticsView()) {
+                        Label("Nearby", systemImage: "location.fill")
+                    }
                     
                     NavigationLink(destination: UniversitiesView()) {
                         Label("Universities", systemImage: "graduationcap.fill")
