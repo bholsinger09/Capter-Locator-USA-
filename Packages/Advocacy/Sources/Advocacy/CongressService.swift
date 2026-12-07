@@ -23,9 +23,11 @@ public class CongressService: CongressServiceProtocol {
     private let baseURL = "https://api.congress.gov/v3"
     private let apiKey: String
     private let session: URLSession
+    private let networkMonitor: NetworkMonitor
     
-    public init(session: URLSession = .shared, apiKey: String? = nil) {
+    public init(session: URLSession = .shared, apiKey: String? = nil, networkMonitor: NetworkMonitor = .shared) {
         self.session = session
+        self.networkMonitor = networkMonitor
         // Try to load from config file first, fall back to parameter, then empty
         if let configKey = try? Self.loadAPIKeyFromConfig() {
             self.apiKey = configKey
@@ -47,19 +49,37 @@ public class CongressService: CongressServiceProtocol {
     // MARK: - Public Methods
     
     public func fetchRecentBills(limit: Int = 20) async throws -> [Bill] {
+        // If offline, use mock data immediately
+        if !networkMonitor.isConnected {
+            print("📡 [CongressService] No internet connection, using mock data")
+            return MockCongressData.mockBills.prefix(limit).map { $0 }
+        }
+        
         var url = "\(baseURL)/bill?limit=\(limit)&sort=-updateDate"
         if !apiKey.isEmpty {
             url.append("&api_key=\(apiKey)")
         }
         do {
-            return try await fetchBills(from: url)
+            let bills = try await fetchBills(from: url)
+            print("✅ [CongressService] Successfully fetched \(bills.count) real bills from API")
+            return bills
         } catch {
-            print("⚠️ [CongressService] Live API failed, falling back to mock data")
+            print("⚠️ [CongressService] Live API failed, falling back to mock data: \(error)")
             return MockCongressData.mockBills.prefix(limit).map { $0 }
         }
     }
     
     public func fetchBillsByStatus(status: BillStatus, limit: Int = 20) async throws -> [Bill] {
+        // If offline, use mock data immediately
+        if !networkMonitor.isConnected {
+            print("📡 [CongressService] No internet connection, using mock data")
+            let statusParam = status.rawValue.lowercased()
+            return MockCongressData.mockBills
+                .filter { $0.status.rawValue.lowercased() == statusParam }
+                .prefix(limit)
+                .map { $0 }
+        }
+        
         let statusParam = status.rawValue.lowercased()
         var url = "\(baseURL)/bill?limit=\(limit)&billStatus=\(statusParam)"
         if !apiKey.isEmpty {
@@ -84,6 +104,16 @@ public class CongressService: CongressServiceProtocol {
     }
     
     public func searchBills(query: String, limit: Int = 20) async throws -> [Bill] {
+        // If offline, use mock data immediately
+        if !networkMonitor.isConnected {
+            print("📡 [CongressService] No internet connection, using mock data")
+            return MockCongressData.mockBills
+                .filter { $0.title.localizedCaseInsensitiveContains(query) || 
+                         ($0.description?.localizedCaseInsensitiveContains(query) ?? false) }
+                .prefix(limit)
+                .map { $0 }
+        }
+        
         let encoded = query.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? ""
         var url = "\(baseURL)/bill?limit=\(limit)&search=\(encoded)"
         if !apiKey.isEmpty {
@@ -102,6 +132,12 @@ public class CongressService: CongressServiceProtocol {
     }
     
     public func fetchMembers(state: String? = nil, chamber: String? = nil) async throws -> [CongressMember] {
+        // If offline, return empty array
+        if !networkMonitor.isConnected {
+            print("📡 [CongressService] No internet connection, members data unavailable")
+            return []
+        }
+        
         var url = "\(baseURL)/member?limit=250"
         if let state = state {
             url.append("&state=\(state)")

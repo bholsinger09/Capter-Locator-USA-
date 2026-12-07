@@ -3,6 +3,7 @@ import SwiftUI
 /// Main view for tracking Congress actions
 public struct CongressTrackerView: View {
     @StateObject private var viewModel = CongressViewModel()
+    @StateObject private var networkMonitor = NetworkMonitor.shared
     @State private var showingFilters = false
     @State private var selectedBill: Bill?
     @State private var searchQuery = ""
@@ -12,6 +13,19 @@ public struct CongressTrackerView: View {
     public var body: some View {
         NavigationStack {
             VStack(spacing: 0) {
+                // Offline Banner
+                if !networkMonitor.isConnected {
+                    HStack {
+                        Image(systemName: "wifi.slash")
+                        Text("Offline - Showing cached data")
+                        Spacer()
+                    }
+                    .padding(12)
+                    .background(Color.orange.opacity(0.1))
+                    .foregroundColor(.orange)
+                    .font(.caption)
+                }
+                
                 // Header
                 headerView
                 
