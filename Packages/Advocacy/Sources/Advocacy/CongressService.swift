@@ -40,10 +40,7 @@ public class CongressService: CongressServiceProtocol {
     
     /// Attempts to load API key from APIKeys.swift config file
     private static func loadAPIKeyFromConfig() throws -> String? {
-        // Try to find APIKeys in the bundle
-        // Note: This is a workaround since we can't directly import APIKeys.swift
-        // The actual implementation would use the APIKeys struct if it exists
-        return nil
+        return APIKeys.congressGovAPIKey
     }
     
     // MARK: - Public Methods

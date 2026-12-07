@@ -14,5 +14,5 @@ import Foundation
 public struct APIKeys {
     /// Congress.gov API Key
     /// Get free at: https://api.congress.gov
-    public static let congressGovAPIKey = "YOUR_API_KEY_HERE"
+    public static let congressGovAPIKey = "hZgOeK9roCq6b1Py7CdImpCdXlLvkIG0Ub0H5dF4"
 }
